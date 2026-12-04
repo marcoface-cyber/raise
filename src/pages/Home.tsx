@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { logout, verify } from '../auth';
+import { verify } from '../auth';
+import NavBar from '../NavBar';
 import { ArrowRight, Screen } from '../ui';
 
 type Card = {
@@ -28,16 +29,6 @@ export default function Home() {
   }, [nav]);
   return (
     <Screen className="home">
-      <button
-        className="logout"
-        onClick={() => {
-          logout();
-          nav('/', { replace: true });
-        }}
-      >
-        Esci
-      </button>
-
       <header className="home-head">
         <p className="small">BENVENUTO IN</p>
         <p className="big">RAISE</p>
@@ -63,14 +54,7 @@ export default function Home() {
         ))}
       </section>
 
-      <nav className="navbar">
-        <div className="navbar-inner">
-          <button className="tab" aria-current="page">
-            <img src="/img/home-icon.png" alt="" />
-            Home
-          </button>
-        </div>
-      </nav>
+      <NavBar />
     </Screen>
   );
 }
