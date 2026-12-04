@@ -39,6 +39,12 @@ export default function Profile() {
         Esci
       </button>
 
+      <p className="credits about">
+        RAISE · progetto scolastico non commerciale, codice aperto su{' '}
+        <a href="https://github.com/marcoface-cyber/raise" target="_blank" rel="noreferrer">GitHub</a> (contatti: issue del repository).
+        Dati: © OpenStreetMap, <a href="https://transitous.org/sources/" target="_blank" rel="noreferrer">Transitous</a>, Roma Mobilità.
+      </p>
+
       <NavBar />
     </Screen>
   );

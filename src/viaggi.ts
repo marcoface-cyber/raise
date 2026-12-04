@@ -40,7 +40,7 @@ export async function cercaLuoghi(q: string, vicino: LatLng, signal?: AbortSigna
     });
 }
 
-export type Modo = 'piedi' | 'bus' | 'metro' | 'tram' | 'treno' | 'taxi';
+export type Modo = 'piedi' | 'bus' | 'metro' | 'tram' | 'treno' | 'taxi' | 'bici';
 export type Tratto = { modo: Modo; min: number; nota?: string };
 export type Percorso = {
   id: string;

@@ -45,6 +45,14 @@ export default function ModoIcon({ modo }: { modo: Modo }) {
           <path d="M8 21l2-4M16 21l-2-4" />
         </svg>
       );
+    case 'bici':
+      return (
+        <svg viewBox="0 0 24 24" {...S}>
+          <circle cx="6" cy="16" r="3.5" />
+          <circle cx="18" cy="16" r="3.5" />
+          <path d="M6 16l3.5-7h6L18 16M9.5 9 12 16h2.5M14 6h2.5" />
+        </svg>
+      );
     case 'taxi':
       return (
         <svg viewBox="0 0 24 24" {...S}>
