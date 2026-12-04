@@ -726,3 +726,286 @@ a {
   margin-top: 26px;
   width: 100%;
 }
+
+/* ---------- Mappa e Nasoni ---------- */
+
+.mappage {
+  padding-left: 19px;
+  padding-right: 19px;
+}
+
+.small-title {
+  margin: clamp(30px, 6vh, 56px) 0 0;
+  font-size: 32px;
+}
+
+.map-panel {
+  position: relative;
+  margin-top: 16px;
+  height: 42vh;
+  min-height: 280px;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 3px solid rgba(255, 245, 226, 0.55);
+  background: #d9ecea;
+  isolation: isolate;
+}
+
+.map-panel.grow {
+  flex: 1;
+  height: auto;
+  min-height: 320px;
+}
+
+.leaflet-box {
+  position: absolute;
+  inset: 0;
+}
+
+.leaflet-container {
+  font-family: var(--font-body);
+  background: #d9ecea;
+}
+
+.leaflet-control-attribution {
+  font-size: 9px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.7) !important;
+  color: #333;
+}
+
+.me-dot span {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #2f7bff;
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 0 rgba(47, 123, 255, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 16px rgba(47, 123, 255, 0), 0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(47, 123, 255, 0), 0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.locate {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 500;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #000;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.locate svg {
+  width: 24px;
+  height: 24px;
+}
+
+.map-count {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 500;
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: rgba(0, 0, 0, 0.72);
+  font-size: 12px;
+}
+
+.notice {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.4);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.notice button {
+  flex: none;
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: var(--cream);
+  color: #000;
+  font-size: 12px;
+}
+
+.section-title {
+  margin: 20px 0 10px 4px;
+  font-size: 18px;
+}
+
+.near-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.near {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: linear-gradient(to bottom, var(--card-top), var(--card-bottom));
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.15s ease;
+}
+
+.near.on {
+  border-color: var(--cream);
+}
+
+.near.loading {
+  justify-content: center;
+  padding: 18px;
+  font-size: 14px;
+}
+
+.near-ico {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.near-ico svg {
+  width: 30px;
+  height: 30px;
+}
+
+.near-txt {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.near-txt strong {
+  font-size: 15px;
+}
+
+.near-txt small,
+.map-card small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cream-88);
+}
+
+.go-pill {
+  flex: none;
+  padding: 10px 16px;
+  border-radius: 100px;
+  background: #000;
+  color: var(--cream);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.credits {
+  margin: 14px 0 4px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--cream-76);
+}
+
+.chips {
+  margin-top: 14px;
+  display: flex;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 100px;
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--cream);
+  font-size: 14px;
+  border: 2px solid transparent;
+}
+
+.chip.on {
+  background: #000;
+  border-color: var(--cream);
+}
+
+.chip.off {
+  opacity: 0.7;
+}
+
+.chip em {
+  font-style: normal;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 100px;
+  background: rgba(255, 245, 226, 0.2);
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--cream);
+}
+
+.dot.nasoni {
+  background: #007d77;
+}
+
+.dot.bagni {
+  background: #c9822b;
+}
+
+.map-card {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 500;
+  padding: 12px 12px 12px 16px;
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.map-card div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fullmap .navbar {
+  padding-top: 26px;
+}
