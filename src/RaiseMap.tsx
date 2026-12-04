@@ -1,26 +1,27 @@
 import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import type { LatLng, Nasone } from './geo';
+import type { LatLng, Punto } from './geo';
 
 type Props = {
-  punti: Nasone[];
+  punti: Punto[];
   utente: LatLng | null;
   centro: LatLng;
-  selezionato: number | null;
-  onSeleziona: (id: number) => void;
+  selezionato: string | null;
+  onSeleziona: (key: string | null) => void;
   /** incrementalo per ricentrare sull'utente */
   ricentra?: number;
 };
 
-const STILE = { radius: 6, color: '#fff5e2', weight: 2, fillColor: '#007d77', fillOpacity: 1 };
-const STILE_SEL = { radius: 10, color: '#000', weight: 3, fillColor: '#00b3aa', fillOpacity: 1 };
+const COLORI = { nasone: '#007d77', bagno: '#c9822b' };
+const stile = (k: Punto['kind']) => ({ radius: k === 'bagno' ? 7 : 6, color: '#fff5e2', weight: 2, fillColor: COLORI[k], fillOpacity: 1 });
+const stileSel = (k: Punto['kind']) => ({ radius: 11, color: '#000', weight: 3, fillColor: COLORI[k], fillOpacity: 1 });
 
 export default function RaiseMap({ punti, utente, centro, selezionato, onSeleziona, ricentra = 0 }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const layer = useRef<L.LayerGroup | null>(null);
-  const markers = useRef(new Map<number, L.CircleMarker>());
+  const markers = useRef(new Map<string, { c: L.CircleMarker; k: Punto['kind'] }>());
   const me = useRef<L.Marker | null>(null);
   const onSel = useRef(onSeleziona);
   onSel.current = onSeleziona;
@@ -32,7 +33,6 @@ export default function RaiseMap({ punti, utente, centro, selezionato, onSelezio
       center: [centro.lat, centro.lng],
       zoom: 15,
       zoomControl: false,
-      attributionControl: true,
       preferCanvas: true,
     });
     // Mappa di OpenStreetMap: gratuita, non serve nessuna chiave API
@@ -41,6 +41,7 @@ export default function RaiseMap({ punti, utente, centro, selezionato, onSelezio
       attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(m);
     m.attributionControl.setPrefix(false);
+    m.on('click', () => onSel.current(null));
     layer.current = L.layerGroup().addTo(m);
     map.current = m;
     const ro = new ResizeObserver(() => m.invalidateSize());
@@ -53,28 +54,35 @@ export default function RaiseMap({ punti, utente, centro, selezionato, onSelezio
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // punti
+  // punti (i bagni sopra ai nasoni)
   useEffect(() => {
     const g = layer.current;
     if (!g) return;
     g.clearLayers();
     markers.current.clear();
-    for (const p of punti) {
-      const c = L.circleMarker([p.lat, p.lng], STILE).on('click', () => onSel.current(p.id));
+    const ordine = [...punti].sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'nasone' ? -1 : 1));
+    for (const p of ordine) {
+      const c = L.circleMarker([p.lat, p.lng], stile(p.kind)).on('click', (e) => {
+        L.DomEvent.stopPropagation(e);
+        onSel.current(p.key);
+      });
       c.addTo(g);
-      markers.current.set(p.id, c);
+      markers.current.set(p.key, { c, k: p.kind });
     }
   }, [punti]);
 
   // selezione
-  const prev = useRef<number | null>(null);
+  const prev = useRef<string | null>(null);
   useEffect(() => {
-    if (prev.current != null) markers.current.get(prev.current)?.setStyle(STILE).setRadius(STILE.radius);
+    if (prev.current != null) {
+      const m = markers.current.get(prev.current);
+      if (m) m.c.setStyle(stile(m.k)).setRadius(stile(m.k).radius);
+    }
     if (selezionato != null) {
-      const c = markers.current.get(selezionato);
-      if (c) {
-        c.setStyle(STILE_SEL).setRadius(STILE_SEL.radius).bringToFront();
-        map.current?.panTo(c.getLatLng(), { animate: true });
+      const m = markers.current.get(selezionato);
+      if (m) {
+        m.c.setStyle(stileSel(m.k)).setRadius(stileSel(m.k).radius).bringToFront();
+        map.current?.panTo(m.c.getLatLng(), { animate: true });
       }
     }
     prev.current = selezionato;

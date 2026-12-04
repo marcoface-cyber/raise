@@ -9,7 +9,9 @@ import Placeholder from './pages/Placeholder';
 import Profile from './pages/Profile';
 import Nasoni from './pages/Nasoni';
 import Mappa from './pages/Mappa';
-import { BagniIcon, MobilitaIcon, RifiutiIcon } from './CardIcons';
+import Bagni from './pages/Bagni';
+import Scansiona from './pages/Scansiona';
+import { MobilitaIcon, RifiutiIcon } from './CardIcons';
 
 function Private({ children }: { children: ReactNode }) {
   return currentUser() ? <>{children}</> : <Navigate to="/" replace />;
@@ -17,18 +19,6 @@ function Private({ children }: { children: ReactNode }) {
 
 function Public({ children }: { children: ReactNode }) {
   return currentUser() ? <Navigate to="/home" replace /> : <>{children}</>;
-}
-
-function ScanIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="#fff5e2" strokeWidth="1.6" strokeLinecap="round">
-      <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" />
-      <rect x="8" y="8" width="3" height="3" fill="#fff5e2" stroke="none" />
-      <rect x="13" y="8" width="3" height="3" fill="#fff5e2" stroke="none" />
-      <rect x="8" y="13" width="3" height="3" fill="#fff5e2" stroke="none" />
-      <path d="M13.5 13.5h2.5v2.5" />
-    </svg>
-  );
 }
 
 function TicketIcon() {
@@ -66,9 +56,9 @@ export default function App() {
         />
         <Route path="/nasoni" element={<Private><Nasoni /></Private>} />
         <Route path="/mobilita" element={<Private><Placeholder title="Mobilità" icon={<MobilitaIcon />} text="Percorsi e biglietti stanno arrivando." note={SOON} /></Private>} />
-        <Route path="/bagni" element={<Private><Placeholder title="Bagni pubblici" icon={<BagniIcon />} text="La mappa dei bagni pubblici sta arrivando." note={SOON} /></Private>} />
+        <Route path="/bagni" element={<Private><Bagni /></Private>} />
         <Route path="/mappa" element={<Private><Mappa /></Private>} />
-        <Route path="/scansiona" element={<Private><Placeholder tab title="Scansiona" icon={<ScanIcon />} text="Inquadra il codice QR per sbloccare un bagno pubblico o attivare una fontanella." note={SOON} /></Private>} />
+        <Route path="/scansiona" element={<Private><Scansiona /></Private>} />
         <Route path="/biglietti" element={<Private><Placeholder tab title="Biglietti" icon={<TicketIcon />} text="Qui troverai i biglietti ATAC acquistati dalla sezione Mobilità." note="Non hai ancora biglietti. Questa sezione arriverà insieme a Mobilità." /></Private>} />
         <Route path="/profilo" element={<Private><Profile /></Private>} />
         <Route path="*" element={<Navigate to="/" replace />} />

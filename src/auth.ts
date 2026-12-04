@@ -86,3 +86,12 @@ export async function logout() {
   save(null);
   if (s) rpc('raise_logout', { p_token: s.token }).catch(() => {});
 }
+
+export type Sblocco = { tipo: 'bagno' | 'nasone'; id: string | number; nome: string | null; lat: number; lng: number; secondi: number };
+
+/** Sblocca un bagno o attiva un nasone con il codice (o il testo del QR). */
+export async function sblocca(codice: string): Promise<Sblocco> {
+  const s = session();
+  if (!s) throw new Error('Accedi di nuovo per continuare.');
+  return rpc<Sblocco>('raise_sblocca', { p_token: s.token, p_codice: codice });
+}

@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+import QRCode from 'qrcode';
 import type { Posizione } from '../geo';
 
 export function LocateButton({ onClick }: { onClick: () => void }) {
@@ -21,9 +23,37 @@ export function AvvisoPosizione({ posizione, onRiprova }: { posizione: Posizione
   return (
     <div className="notice">
       <span>{testo}</span>
-      {(posizione.stato === 'negata' || posizione.stato === 'errore') && (
-        <button onClick={onRiprova}>Riprova</button>
-      )}
+      {(posizione.stato === 'negata' || posizione.stato === 'errore') && <button onClick={onRiprova}>Riprova</button>}
     </div>
   );
+}
+
+/** Finestra con il QR "della porta" da inquadrare con un altro telefono (per la presentazione). */
+export function QrModal({ testo, codice, titolo, onClose }: { testo: string; codice: string; titolo: string; onClose: () => void }) {
+  const [src, setSrc] = useState('');
+  useEffect(() => {
+    QRCode.toDataURL(testo, { width: 520, margin: 1, color: { dark: '#000000', light: '#fff5e2' } }).then(setSrc);
+  }, [testo]);
+  return (
+    <div className="modal" onClick={onClose}>
+      <div className="modal-box" onClick={(e) => e.stopPropagation()}>
+        <p className="modal-kicker">QR di prova</p>
+        <h3>{titolo}</h3>
+        {src && <img src={src} alt={`Codice QR ${codice}`} />}
+        <p className="modal-code">
+          Codice: <strong>{codice}</strong>
+        </p>
+        <p className="modal-note">
+          Nella realtà questo QR sarebbe attaccato sulla porta. Inquadralo con un altro telefono dalla tab Scansiona.
+        </p>
+        <button className="btn wide" onClick={onClose}>
+          Chiudi
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export function Badge({ children, tono }: { children: React.ReactNode; tono?: 'ok' | 'warn' }) {
+  return <span className={`badge2 ${tono ?? ''}`}>{children}</span>;
 }
