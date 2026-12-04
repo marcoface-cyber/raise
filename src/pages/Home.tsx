@@ -21,6 +21,19 @@ const CARDS: Card[] = [
 
 export default function Home() {
   const nav = useNavigate();
+  // blocca lo zoom con due dita (Safari su iPhone ignora user-scalable)
+  useEffect(() => {
+    const stop = (e: Event) => e.preventDefault();
+    document.addEventListener('gesturestart', stop);
+    document.addEventListener('touchmove', stop, { passive: false });
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('gesturestart', stop);
+      document.removeEventListener('touchmove', stop);
+      document.body.style.overflow = '';
+    };
+  }, []);
+
   useEffect(() => {
     verify().then((ok) => {
       if (!ok) nav('/', { replace: true });

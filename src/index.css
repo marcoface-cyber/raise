@@ -25,6 +25,11 @@ body,
   min-height: 100%;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+
 #root {
   width: 100%;
 }
@@ -366,6 +371,20 @@ a {
   padding-left: 19px;
   padding-right: 19px;
   padding-bottom: calc(env(safe-area-inset-bottom) + 22px);
+  /* schermata fissa: niente scorrimento né zoom */
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (min-width: 431px) {
+  .home {
+    height: min(100dvh, 932px);
+  }
 }
 
 .home-head {
@@ -407,7 +426,7 @@ a {
 
 .card {
   position: relative;
-  height: 206px;
+  height: clamp(168px, 23.5dvh, 206px);
   border-radius: 18px;
   background: linear-gradient(to bottom, var(--card-top), var(--card-bottom));
   box-shadow: var(--shadow);
@@ -428,10 +447,10 @@ a {
 
 .card .art {
   position: absolute;
-  top: 36px;
+  top: clamp(32px, 4.2dvh, 36px);
   left: 50%;
-  width: 96px;
-  height: 96px;
+  width: clamp(60px, 10.5dvh, 96px);
+  height: clamp(60px, 10.5dvh, 96px);
   transform: translateX(-50%);
   pointer-events: none;
 }
@@ -444,7 +463,7 @@ a {
 
 .card .desc {
   position: absolute;
-  top: 135px;
+  bottom: 50px;
   left: 50%;
   transform: translateX(-50%);
   width: 124px;
@@ -457,7 +476,7 @@ a {
 .card .go {
   position: absolute;
   left: 50%;
-  top: 160px;
+  bottom: 8px;
   transform: translateX(-50%);
   width: 38px;
   height: 38px;
