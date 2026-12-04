@@ -95,3 +95,33 @@ export async function sblocca(codice: string): Promise<Sblocco> {
   if (!s) throw new Error('Accedi di nuovo per continuare.');
   return rpc<Sblocco>('raise_sblocca', { p_token: s.token, p_codice: codice });
 }
+
+// ---------- Biglietti ----------
+
+export type Biglietto = {
+  id: string;
+  tipo: string;
+  nome: string;
+  prezzo: number;
+  durata_min: number;
+  acquistato_il: string;
+  convalidato_il: string | null;
+};
+
+function token() {
+  const s = session();
+  if (!s) throw new Error('Accedi di nuovo per continuare.');
+  return s.token;
+}
+
+export function compra(tipo: string, quantita: number) {
+  return rpc<{ quantita: number; totale: number }>('raise_compra', { p_token: token(), p_tipo: tipo, p_quantita: quantita });
+}
+
+export function mieiBiglietti() {
+  return rpc<Biglietto[]>('raise_miei_biglietti', { p_token: token() });
+}
+
+export function convalida(id: string) {
+  return rpc<{ id: string; convalidato_il: string }>('raise_convalida', { p_token: token(), p_id: id });
+}

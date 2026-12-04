@@ -1370,3 +1370,668 @@ a {
 .scanpage .navbar {
   width: 100%;
 }
+
+/* ---------- Mobilità ---------- */
+
+.planner {
+  position: relative;
+  margin-top: 16px;
+  padding: 10px 56px 10px 10px;
+  border-radius: 22px;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow);
+}
+
+.planner-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 100px;
+  background: var(--field);
+  border: 2px solid transparent;
+}
+
+.pf.on {
+  border-color: var(--cream);
+}
+
+.pf input {
+  flex: 1;
+  height: 100%;
+  color: #1d1d1d;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.pf input::placeholder {
+  color: var(--placeholder);
+}
+
+.pf-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.pf-dot.from {
+  border: 3px solid #007d77;
+}
+
+.pf-dot.to {
+  background: #000;
+}
+
+.swap {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.swap:disabled {
+  opacity: 0.4;
+}
+
+.swap svg {
+  width: 22px;
+  height: 22px;
+}
+
+.suggest {
+  margin-top: 10px;
+  padding: 8px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+}
+
+.sg {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px;
+  text-align: left;
+  border-radius: 14px;
+}
+
+.sg:active {
+  background: rgba(255, 245, 226, 0.1);
+}
+
+.sg + .sg {
+  border-top: 1px solid rgba(255, 245, 226, 0.12);
+}
+
+.sg span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sg strong {
+  font-size: 15px;
+}
+
+.sg small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cream-76);
+}
+
+.sg-ico {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 245, 226, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.sg-info {
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cream-88);
+}
+
+.chips.wrap {
+  flex-wrap: wrap;
+  margin-top: 0;
+}
+
+.ticket-card {
+  padding: 16px;
+  border-radius: 20px;
+  background: linear-gradient(to bottom, var(--card-top), var(--card-bottom));
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ticket-card strong {
+  font-size: 20px;
+}
+
+.ticket-card small {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cream-88);
+}
+
+.ticket-card .btn.wide {
+  margin-top: 12px;
+}
+
+.tc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.tc-badge {
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: #8a1c2b;
+  color: #fff5e2;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.tc-price {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 20px;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.service {
+  height: 110px;
+  border-radius: 20px;
+  background: linear-gradient(to bottom, var(--card-top), var(--card-bottom));
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.service svg {
+  width: 42px;
+  height: 42px;
+}
+
+.map-panel.route {
+  height: 30vh;
+  min-height: 210px;
+}
+
+.route-pin span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: #fff;
+}
+
+.route-pin.from span {
+  background: #007d77;
+}
+
+.route-pin.to span {
+  background: #000;
+}
+
+.routes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.route-card {
+  padding: 10px;
+  border-radius: 20px;
+  background: linear-gradient(to bottom, var(--card-top), var(--card-bottom));
+  box-shadow: var(--shadow);
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.route-card.taxi {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  cursor: default;
+}
+
+.route-card.on {
+  border-color: var(--cream);
+}
+
+.rc-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.rc-time {
+  flex: none;
+  width: 78px;
+  padding: 8px 6px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.3);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rc-time strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.rc-time strong small {
+  font-family: var(--font-body);
+  font-size: 11px;
+}
+
+.rc-time span {
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--cream-88);
+}
+
+.rc-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rc-body small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.legs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.leg {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.leg svg {
+  width: 26px;
+  height: 26px;
+  padding: 3px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.leg-sep {
+  font-style: normal;
+  opacity: 0.7;
+  margin: 0 2px;
+}
+
+.price {
+  font-style: normal;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.4);
+  font-weight: 700;
+}
+
+.rc-more {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 245, 226, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.steps svg {
+  width: 26px;
+  height: 26px;
+  padding: 3px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.rc-note {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cream-88);
+}
+
+.route-card .pill.small {
+  align-self: flex-start;
+}
+
+/* ---------- Acquista ---------- */
+
+.tickets {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ticket-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.3);
+  text-align: left;
+  border: 2px solid transparent;
+}
+
+.ticket-opt.on {
+  background: rgba(0, 0, 0, 0.55);
+  border-color: var(--cream);
+}
+
+.to-radio {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--cream);
+}
+
+.ticket-opt.on .to-radio {
+  background: radial-gradient(circle, var(--cream) 45%, transparent 50%);
+}
+
+.to-txt {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.to-txt strong {
+  font-size: 15px;
+}
+
+.to-txt small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cream-76);
+}
+
+.to-price {
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.ticket-card.summary {
+  margin-top: 16px;
+}
+
+.qty {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 245, 226, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 100px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.stepper button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #000;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.stepper button:disabled {
+  opacity: 0.35;
+}
+
+.stepper b {
+  min-width: 30px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.pay-box {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.pay-title {
+  font-size: 13px;
+  color: var(--cream-76);
+}
+
+.pay-method {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pay-method span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pay-method small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cream-88);
+}
+
+.card-chip {
+  flex: none;
+  width: 44px;
+  height: 30px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #f3c623, #c9822b);
+}
+
+.buy-bar {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.total strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+}
+
+.done-badge {
+  margin-top: clamp(60px, 14vh, 120px);
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #000;
+  border: 5px solid var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 54px;
+}
+
+.unlocked .btn.wide {
+  margin-top: 26px;
+}
+
+/* ---------- I miei biglietti ---------- */
+
+.my-tickets {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.my-ticket {
+  padding: 16px;
+  border-radius: 20px;
+  background: linear-gradient(to bottom, var(--card-top), var(--card-bottom));
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.my-ticket.scaduto {
+  opacity: 0.55;
+  filter: grayscale(0.6);
+}
+
+.my-ticket strong {
+  font-size: 19px;
+}
+
+.my-ticket small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cream-88);
+}
+
+.my-ticket .btn.wide {
+  margin-top: 12px;
+}
+
+.mt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.mt-state {
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 12px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.mt-state.attivo {
+  background: #000;
+  color: #5fe3dc;
+}
+
+.mt-active {
+  margin-top: 12px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.mt-active img {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+}
+
+.mt-active div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mt-active span {
+  font-size: 13px;
+  color: var(--cream-88);
+}
+
+.mt-active b {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.1;
+}
