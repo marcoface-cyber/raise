@@ -6,7 +6,7 @@ import { BackButton, Screen, useToast } from '../ui';
 export default function Register() {
   const nav = useNavigate();
   const [toast, showToast] = useToast();
-  const [form, setForm] = useState({ nome: '', nickname: '', email: '', password: '' });
+  const [form, setForm] = useState({ nickname: '', email: '', password: '' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -37,9 +37,6 @@ export default function Register() {
       <div className="divider">Continua con Email</div>
 
       <form onSubmit={submit} noValidate>
-        <div className="field">
-          <input placeholder="Inserisci il nome" autoComplete="given-name" value={form.nome} onChange={set('nome')} />
-        </div>
         <div className="field">
           <input placeholder="Inserisci il nickname" autoComplete="username" autoCapitalize="none" value={form.nickname} onChange={set('nickname')} />
         </div>

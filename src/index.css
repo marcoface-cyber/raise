@@ -339,12 +339,12 @@ a {
 
 .register form {
   gap: 34px;
-  margin-top: 43px;
+  margin-top: 56px;
 }
 
 .register form .btn {
   align-self: center;
-  margin-top: -19px;
+  margin-top: 8px;
 }
 
 .login form {

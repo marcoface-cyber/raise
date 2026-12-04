@@ -1,7 +1,7 @@
 // Account RAISE salvati su Supabase (tabelle raise_users / raise_sessions).
 // Il browser tiene solo un "gettone" di sessione.
 
-export type User = { nome: string; nickname: string; email: string };
+export type User = { nickname: string; email: string };
 type Session = User & { token: string };
 
 const URL = import.meta.env.VITE_SUPABASE_URL as string;
@@ -47,9 +47,8 @@ export function currentUser(): User | null {
   return session();
 }
 
-export async function register(d: { nome: string; nickname: string; email: string; password: string }) {
+export async function register(d: { nickname: string; email: string; password: string }) {
   const s = await rpc<Session>('raise_register', {
-    p_nome: d.nome,
     p_nickname: d.nickname,
     p_email: d.email,
     p_password: d.password,
