@@ -7,6 +7,7 @@ import Login from './pages/Login';
 import Home from './pages/Home';
 import Placeholder from './pages/Placeholder';
 import Profile from './pages/Profile';
+import { BagniIcon, MobilitaIcon, NasoniIcon, RifiutiIcon } from './CardIcons';
 
 function Private({ children }: { children: ReactNode }) {
   return currentUser() ? <>{children}</> : <Navigate to="/" replace />;
@@ -14,6 +15,15 @@ function Private({ children }: { children: ReactNode }) {
 
 function Public({ children }: { children: ReactNode }) {
   return currentUser() ? <Navigate to="/home" replace /> : <>{children}</>;
+}
+
+function MapIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff5e2" strokeWidth="1.6" strokeLinejoin="round">
+      <path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z" />
+      <path d="M9 4v13.5M15 6.5V20" />
+    </svg>
+  );
 }
 
 function ScanIcon() {
@@ -53,7 +63,7 @@ export default function App() {
             <Private>
               <Placeholder
                 title="Rifiuti Smart"
-                img="/img/card-rifiuti.png"
+                icon={<RifiutiIcon />}
                 wip
                 text="Stiamo lavorando a questa funzione: presto potrai segnalare e gestire i rifiuti in modo intelligente."
                 note="Torna a trovarci nelle prossime versioni di RAISE."
@@ -61,10 +71,10 @@ export default function App() {
             </Private>
           }
         />
-        <Route path="/nasoni" element={<Private><Placeholder title="Nasoni" img="/img/card-nasoni.png" text="La mappa dei nasoni di Roma sta arrivando." note={SOON} /></Private>} />
-        <Route path="/mobilita" element={<Private><Placeholder title="Mobilità" img="/img/card-mobilita.png" text="Percorsi e biglietti stanno arrivando." note={SOON} /></Private>} />
-        <Route path="/bagni" element={<Private><Placeholder title="Bagni pubblici" img="/img/card-bagni.png" text="La mappa dei bagni pubblici sta arrivando." note={SOON} /></Private>} />
-        <Route path="/mappa" element={<Private><Placeholder tab title="Mappa" img="/img/card-nasoni.png" text="Una sola mappa di Roma con nasoni e bagni pubblici, filtrabili." note={SOON} /></Private>} />
+        <Route path="/nasoni" element={<Private><Placeholder title="Nasoni" icon={<NasoniIcon />} text="La mappa dei nasoni di Roma sta arrivando." note={SOON} /></Private>} />
+        <Route path="/mobilita" element={<Private><Placeholder title="Mobilità" icon={<MobilitaIcon />} text="Percorsi e biglietti stanno arrivando." note={SOON} /></Private>} />
+        <Route path="/bagni" element={<Private><Placeholder title="Bagni pubblici" icon={<BagniIcon />} text="La mappa dei bagni pubblici sta arrivando." note={SOON} /></Private>} />
+        <Route path="/mappa" element={<Private><Placeholder tab title="Mappa" icon={<MapIcon />} text="Una sola mappa di Roma con nasoni e bagni pubblici, filtrabili." note={SOON} /></Private>} />
         <Route path="/scansiona" element={<Private><Placeholder tab title="Scansiona" icon={<ScanIcon />} text="Inquadra il codice QR per sbloccare un bagno pubblico o attivare una fontanella." note={SOON} /></Private>} />
         <Route path="/biglietti" element={<Private><Placeholder tab title="Biglietti" icon={<TicketIcon />} text="Qui troverai i biglietti ATAC acquistati dalla sezione Mobilità." note="Non hai ancora biglietti. Questa sezione arriverà insieme a Mobilità." /></Private>} />
         <Route path="/profilo" element={<Private><Profile /></Private>} />

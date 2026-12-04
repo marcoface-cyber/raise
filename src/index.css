@@ -428,9 +428,18 @@ a {
 
 .card .art {
   position: absolute;
+  top: 36px;
   left: 50%;
+  width: 96px;
+  height: 96px;
   transform: translateX(-50%);
   pointer-events: none;
+}
+
+.card .art svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.18));
 }
 
 .card .desc {
@@ -646,8 +655,8 @@ a {
 }
 
 .wip-icon svg {
-  width: 64px;
-  height: 64px;
+  width: 72px;
+  height: 72px;
 }
 
 /* ---------- Lavori in corso ---------- */

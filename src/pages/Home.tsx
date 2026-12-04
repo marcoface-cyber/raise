@@ -2,22 +2,21 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { verify } from '../auth';
 import NavBar from '../NavBar';
+import { BagniIcon, MobilitaIcon, NasoniIcon, RifiutiIcon } from '../CardIcons';
 import { ArrowRight, Screen } from '../ui';
 
 type Card = {
   path: string;
   name: string;
   desc: string;
-  img: string;
-  art: { size: number; top: number; dx?: number };
-  badge?: string;
+  Icon: () => React.JSX.Element;
 };
 
 const CARDS: Card[] = [
-  { path: '/rifiuti', name: 'Rifiuti Smart', desc: 'Segnala e gestisci i rifiuti in modo intelligente', img: '/img/card-rifiuti.png', art: { size: 142, top: 21 } },
-  { path: '/nasoni', name: 'Nasoni', desc: 'Mappa dei nasoni con indicazioni per raggiungerli', img: '/img/card-nasoni.png', art: { size: 142, top: 12 } },
-  { path: '/mobilita', name: 'Mobilità', desc: 'Muoviti in città in modo intelligente', img: '/img/card-mobilita.png', art: { size: 132, top: 18 } },
-  { path: '/bagni', name: 'Bagni pubblici', desc: 'Trova e segnala bagni pubblici', img: '/img/card-bagni.png', art: { size: 100, top: 24 } },
+  { path: '/rifiuti', name: 'Rifiuti Smart', desc: 'Segnala e gestisci i rifiuti in modo intelligente', Icon: RifiutiIcon },
+  { path: '/nasoni', name: 'Nasoni', desc: 'Mappa dei nasoni con indicazioni per raggiungerli', Icon: NasoniIcon },
+  { path: '/mobilita', name: 'Mobilità', desc: 'Muoviti in città in modo intelligente', Icon: MobilitaIcon },
+  { path: '/bagni', name: 'Bagni pubblici', desc: 'Trova e segnala bagni pubblici', Icon: BagniIcon },
 ];
 
 export default function Home() {
@@ -39,13 +38,9 @@ export default function Home() {
         {CARDS.map((c) => (
           <button key={c.path} className="card" onClick={() => nav(c.path)} aria-label={c.name}>
             <span className="name">{c.name}</span>
-            <img
-              className="art"
-              src={c.img}
-              alt=""
-              style={{ width: c.art.size, height: c.art.size, top: c.art.top }}
-            />
-            {c.badge && <span className="badge">{c.badge}</span>}
+            <span className="art">
+              <c.Icon />
+            </span>
             <span className="desc">{c.desc}</span>
             <span className="go">
               <ArrowRight />
