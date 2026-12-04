@@ -5,7 +5,6 @@ import Welcome from './pages/Welcome';
 import Register from './pages/Register';
 import Login from './pages/Login';
 import Home from './pages/Home';
-import Placeholder from './pages/Placeholder';
 import Profile from './pages/Profile';
 import Nasoni from './pages/Nasoni';
 import Mappa from './pages/Mappa';
@@ -14,7 +13,7 @@ import Scansiona from './pages/Scansiona';
 import Mobilita from './pages/Mobilita';
 import Acquista from './pages/Acquista';
 import Biglietti from './pages/Biglietti';
-import { RifiutiIcon } from './CardIcons';
+import Rifiuti from './pages/Rifiuti';
 
 function Private({ children }: { children: ReactNode }) {
   return currentUser() ? <>{children}</> : <Navigate to="/" replace />;
@@ -32,20 +31,7 @@ export default function App() {
         <Route path="/registrati" element={<Public><Register /></Public>} />
         <Route path="/accedi" element={<Public><Login /></Public>} />
         <Route path="/home" element={<Private><Home /></Private>} />
-        <Route
-          path="/rifiuti"
-          element={
-            <Private>
-              <Placeholder
-                title="Rifiuti Smart"
-                icon={<RifiutiIcon />}
-                wip
-                text="Stiamo lavorando a questa funzione: presto potrai segnalare e gestire i rifiuti in modo intelligente."
-                note="Torna a trovarci nelle prossime versioni di RAISE."
-              />
-            </Private>
-          }
-        />
+        <Route path="/rifiuti" element={<Private><Rifiuti /></Private>} />
         <Route path="/nasoni" element={<Private><Nasoni /></Private>} />
         <Route path="/mobilita" element={<Private><Mobilita /></Private>} />
         <Route path="/mobilita/acquista" element={<Private><Acquista /></Private>} />

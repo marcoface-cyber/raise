@@ -125,3 +125,30 @@ export function mieiBiglietti() {
 export function convalida(id: string) {
   return rpc<{ id: string; convalidato_il: string }>('raise_convalida', { p_token: token(), p_id: id });
 }
+
+// ---------- Segnalazioni rifiuti ----------
+
+export type Segnalazione = {
+  id: string;
+  tipo: 'pieno' | 'rotto' | 'abbandonati' | 'altro';
+  nota: string | null;
+  lat: number;
+  lng: number;
+  creata: string;
+  mia: boolean;
+  foto: boolean;
+  stato: 'inviata' | 'presa in carico' | 'risolta';
+};
+
+export function segnala(d: { tipo: string; nota: string; lat: number; lng: number; foto: string | null }) {
+  return rpc<{ id: string }>('raise_segnala', { p_token: token(), p_tipo: d.tipo, p_nota: d.nota, p_lat: d.lat, p_lng: d.lng, p_foto: d.foto });
+}
+
+export function segnalazioniRecenti() {
+  const s = session();
+  return rpc<Segnalazione[]>('raise_segnalazioni_recenti', { p_token: s?.token ?? '00000000-0000-0000-0000-000000000000' });
+}
+
+export function fotoSegnalazione(id: string) {
+  return rpc<string | null>('raise_segnalazione_foto', { p_id: id });
+}

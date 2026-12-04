@@ -14,8 +14,10 @@ export type Bagno = LatLng & {
   codice: string;
 };
 
-/** Un punto sulla mappa (nasone o bagno). */
-export type Punto = LatLng & { key: string; kind: 'nasone' | 'bagno' };
+export type Cassonetto = LatLng & { id: string; centro: boolean; nome: string | null; materiali: string[] };
+
+/** Un punto sulla mappa. */
+export type Punto = LatLng & { key: string; kind: 'nasone' | 'bagno' | 'cassonetto' | 'centro' | 'segnalazione'; colore?: string };
 
 /** Centro di Roma (Piazza Venezia), usato se la posizione non è disponibile. */
 export const ROMA: LatLng = { lat: 41.8959, lng: 12.4823 };
@@ -95,6 +97,11 @@ export const caricaBagni = cached('raise.bagni.v1', async () => {
       codice,
     }),
   );
+});
+
+export const caricaCassonetti = cached('raise.cassonetti.v1', async () => {
+  const rows = await rpc<[string, number, number, boolean, string | null, string[]][]>('raise_cassonetti_tutti');
+  return rows.map(([id, lat, lng, centro, nome, materiali]): Cassonetto => ({ id, lat: +lat, lng: +lng, centro, nome, materiali: materiali || [] }));
 });
 
 /** Carica una lista (nasoni o bagni) una volta sola. */

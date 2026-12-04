@@ -11,20 +11,32 @@ type Props = {
   onSeleziona: (key: string | null) => void;
   /** incrementalo per ricentrare sull'utente */
   ricentra?: number;
+  /** chiamata quando la mappa si sposta (centro attuale) */
+  onMove?: (c: LatLng) => void;
 };
 
-const COLORI = { nasone: '#007d77', bagno: '#c9822b' };
-const stile = (k: Punto['kind']) => ({ radius: k === 'bagno' ? 7 : 6, color: '#fff5e2', weight: 2, fillColor: COLORI[k], fillOpacity: 1 });
-const stileSel = (k: Punto['kind']) => ({ radius: 11, color: '#000', weight: 3, fillColor: COLORI[k], fillOpacity: 1 });
+const COLORI: Record<Punto['kind'], string> = {
+  nasone: '#007d77',
+  bagno: '#c9822b',
+  cassonetto: '#3aa655',
+  centro: '#6b4bd6',
+  segnalazione: '#111111',
+};
+const RAGGI: Record<Punto['kind'], number> = { nasone: 6, bagno: 7, cassonetto: 6, centro: 9, segnalazione: 8 };
+type Info = { k: Punto['kind']; col: string };
+const stile = ({ k, col }: Info) => ({ radius: RAGGI[k], color: '#fff5e2', weight: 2, fillColor: col, fillOpacity: 1 });
+const stileSel = ({ col }: Info) => ({ radius: 11, color: '#000', weight: 3, fillColor: col, fillOpacity: 1 });
 
-export default function RaiseMap({ punti, utente, centro, selezionato, onSeleziona, ricentra = 0 }: Props) {
+export default function RaiseMap({ punti, utente, centro, selezionato, onSeleziona, ricentra = 0, onMove }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const layer = useRef<L.LayerGroup | null>(null);
-  const markers = useRef(new Map<string, { c: L.CircleMarker; k: Punto['kind'] }>());
+  const markers = useRef(new Map<string, { c: L.CircleMarker; i: Info }>());
   const me = useRef<L.Marker | null>(null);
   const onSel = useRef(onSeleziona);
   onSel.current = onSeleziona;
+  const onMv = useRef(onMove);
+  onMv.current = onMove;
 
   // crea la mappa
   useEffect(() => {
@@ -42,6 +54,10 @@ export default function RaiseMap({ punti, utente, centro, selezionato, onSelezio
     }).addTo(m);
     m.attributionControl.setPrefix(false);
     m.on('click', () => onSel.current(null));
+    m.on('moveend', () => {
+      const c = m.getCenter();
+      onMv.current?.({ lat: c.lat, lng: c.lng });
+    });
     layer.current = L.layerGroup().addTo(m);
     map.current = m;
     const ro = new ResizeObserver(() => m.invalidateSize());
@@ -60,14 +76,16 @@ export default function RaiseMap({ punti, utente, centro, selezionato, onSelezio
     if (!g) return;
     g.clearLayers();
     markers.current.clear();
-    const ordine = [...punti].sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'nasone' ? -1 : 1));
+    const peso = { nasone: 0, cassonetto: 1, bagno: 2, centro: 3, segnalazione: 4 };
+    const ordine = [...punti].sort((a, b) => peso[a.kind] - peso[b.kind]);
     for (const p of ordine) {
-      const c = L.circleMarker([p.lat, p.lng], stile(p.kind)).on('click', (e) => {
+      const i: Info = { k: p.kind, col: p.colore ?? COLORI[p.kind] };
+      const c = L.circleMarker([p.lat, p.lng], stile(i)).on('click', (e) => {
         L.DomEvent.stopPropagation(e);
         onSel.current(p.key);
       });
       c.addTo(g);
-      markers.current.set(p.key, { c, k: p.kind });
+      markers.current.set(p.key, { c, i });
     }
   }, [punti]);
 
@@ -76,12 +94,12 @@ export default function RaiseMap({ punti, utente, centro, selezionato, onSelezio
   useEffect(() => {
     if (prev.current != null) {
       const m = markers.current.get(prev.current);
-      if (m) m.c.setStyle(stile(m.k)).setRadius(stile(m.k).radius);
+      if (m) m.c.setStyle(stile(m.i)).setRadius(stile(m.i).radius);
     }
     if (selezionato != null) {
       const m = markers.current.get(selezionato);
       if (m) {
-        m.c.setStyle(stileSel(m.k)).setRadius(stileSel(m.k).radius).bringToFront();
+        m.c.setStyle(stileSel(m.i)).setRadius(stileSel(m.i).radius).bringToFront();
         map.current?.panTo(m.c.getLatLng(), { animate: true });
       }
     }
